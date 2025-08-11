@@ -498,7 +498,7 @@ jobs:
     env:
       RELEASE_TYPE: ${{ needs.dump_config.outputs.releaseType }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           name: unsigned-${{ matrix.appName }}-${{ matrix.packageFormat }}-${{ matrix.packageFlavor || 'default' }}
           path: uploads/
@@ -586,7 +586,7 @@ jobs:
       PACKAGE_FLAVOR: ${{ matrix.packageFlavor || 'default' }}
       PACKAGE_FORMAT: ${{ matrix.packageFormat }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           name: signed-${{ matrix.appName }}-${{ matrix.packageFormat }}-${{ matrix.packageFlavor || 'default' }}
           path: "uploads/"
