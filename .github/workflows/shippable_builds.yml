@@ -185,7 +185,7 @@ jobs:
     steps:
       - name: Checkout repository
         if: ${{ contains(matrix.releaseTarget, 'github') }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -393,7 +393,7 @@ jobs:
           cat $GITHUB_OUTPUT
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ steps.sha.outputs.app_sha }}
 
