@@ -30,7 +30,7 @@ jobs:
     outputs:
       releaseEnv: ${{ steps.releaseEnv.outputs.result }}
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v8
         id: releaseEnv
         with:
           result-encoding: string
@@ -58,7 +58,7 @@ jobs:
       releaseType: ${{ vars.RELEASE_TYPE }}
     steps:
       - name: Show Environment
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         id: dump
         env:
           matrixInclude: ${{ vars.MATRIX_INCLUDE }}
@@ -141,7 +141,7 @@ jobs:
     steps:
       - name: Triggering Actor Link
         id: actorLink
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         env:
           userMap: ${{ vars.MATRIX_NOTIFY_USER_MAP }}
         with:
@@ -346,7 +346,7 @@ jobs:
 
       - name: Summary
         if: ${{ contains(matrix.releaseTarget, 'github') }}
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         env:
           bump_sha: ${{ steps.commit.outputs.sha }}
           applicationId: ${{ steps.appinfo.outputs.APPLICATION_ID }}
@@ -719,7 +719,7 @@ jobs:
             uploads/${{ steps.rename.outputs.PKG_FILE }}
 
       - name: Summary
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         id: summary
         env:
           tagName: ${{ steps.pkginfo.outputs.TAG_NAME }}
@@ -775,7 +775,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Info
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         id: info
         env:
           needs: ${{ toJSON(needs) }}
